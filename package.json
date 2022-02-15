@@ -7,10 +7,10 @@
   },
   "scripts": {
     "clean": "rm -rf dist && rm -rf ./.next",
-    "build": "npm run clean && next build && tsc --project tsconfig-server.json",
-    "build:docker": "docker build --tag 'clintonwoo/hackernews-react-graphql:latest' --rm . && docker run --rm -p 80:3000 --name hackernews-react-graphql clintonwoo/hackernews-react-graphql",
-    "build:prod": "cross-env NODE_ENV=production npm run build",
-    "build:static-website": "rm -rf build/static && cross-env NODE_ENV=production next build && next export -o build/static",
+    "build": "node init && npm run clean && next build && tsc --project tsconfig-server.json",
+    "build:docker": "node init && docker build --tag 'clintonwoo/hackernews-react-graphql:latest' --rm . && docker run --rm -p 80:3000 --name hackernews-react-graphql clintonwoo/hackernews-react-graphql",
+    "build:prod": "node init && cross-env NODE_ENV=production npm run build",
+    "build:static-website": "node init && rm -rf build/static && cross-env NODE_ENV=production next build && next export -o build/static",
     "debug": "cross-env DEBUG=app:* npm start",
     "debug:all": "cross-env DEBUG=* npm start",
     "debug:inspect": "cross-env DEBUG=app* TS_NODE_COMPILER_OPTIONS={\\\"module\\\":\\\"commonjs\\\"} node --inspect -r ts-node/register server/server.ts --project tsconfig-server.json",
@@ -20,8 +20,8 @@
     "prettier:format": "prettier --write .",
     "test": "jest --runInBand --config jest.config.js",
     "tsc:check": "tsc --noEmit",
-    "start": "nodemon",
-    "start:prod": "cross-env NODE_ENV=production node dist/server/server.js"
+    "start": "node init && nodemon",
+    "start:prod": "node init && cross-env NODE_ENV=production node dist/server/server.js"
   },
   "author": "Clinton D'Annolfo",
   "license": "Apache-2.0",

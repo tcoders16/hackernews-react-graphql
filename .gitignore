@@ -1,7 +1,5 @@
 .cache
-.env
 .next
-.vscode
 *.DS_Store
 *.log
 build
@@ -10,3 +8,4 @@ dist
 logs
 node_modules
 npm-debug.log
+config.bat
